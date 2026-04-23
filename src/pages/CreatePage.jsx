@@ -3,6 +3,7 @@ import html2canvas from 'html2canvas';
 import { FONTS, PALETTES } from '../constants/theme';
 import BuilderPanel from '../components/BuilderPanel';
 import InvitationView from '../components/InvitationView';
+import './CreatePage.css';
 
 export default function CreatePage() {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 900);
@@ -61,6 +62,10 @@ export default function CreatePage() {
         height: 1050,
         windowWidth: 750,
         windowHeight: 1050,
+        x: 0,
+        y: 0,
+        scrollX: 0,
+        scrollY: 0,
         onclone: (document) => {
           const target = document.getElementById('invitation-capture');
           if (target) {
@@ -68,7 +73,11 @@ export default function CreatePage() {
             target.style.height = '1050px';
             target.style.minHeight = '1050px';
             target.style.overflow = 'hidden';
-            target.style.position = 'relative';
+            target.style.position = 'fixed';
+            target.style.left = '0px';
+            target.style.top = '0px';
+            target.style.margin = '0px';
+            target.style.transform = 'none';
           }
           const animatedElements = document.querySelectorAll('.animate-fadeUp, .animate-fadeIn');
           animatedElements.forEach(el => {
@@ -89,29 +98,25 @@ export default function CreatePage() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', height: '100vh', overflow: 'hidden' }}>
+    <div className={`create-page-container ${isMobile ? 'mobile' : 'desktop'}`}>
       {isMobile && (
-        <div style={{ 
-          display: 'flex', 
-          position: 'sticky', top: 0, zIndex: 50, 
-          backgroundColor: 'var(--color-surface)', boxShadow: '0 2px 10px rgba(0,0,0,0.05)'
-        }}>
+        <div className="create-mobile-tabs">
           <button 
+            className={`create-tab-btn ${activeTab === 'builder' ? 'active' : ''}`}
             onClick={() => setActiveTab('builder')}
             style={{ 
-              flex: 1, padding: '16px', fontSize: '14px', fontWeight: '600',
-              borderBottom: activeTab === 'builder' ? `3px solid ${palette.accent}` : '3px solid transparent',
-              color: activeTab === 'builder' ? palette.accent : 'inherit', opacity: activeTab === 'builder' ? 1 : 0.6
+              borderBottomColor: activeTab === 'builder' ? palette.accent : 'transparent',
+              color: activeTab === 'builder' ? palette.accent : 'inherit'
             }}
           >
             Builder
           </button>
           <button 
+            className={`create-tab-btn ${activeTab === 'preview' ? 'active' : ''}`}
             onClick={() => setActiveTab('preview')}
             style={{ 
-              flex: 1, padding: '16px', fontSize: '14px', fontWeight: '600',
-              borderBottom: activeTab === 'preview' ? `3px solid ${palette.accent}` : '3px solid transparent',
-              color: activeTab === 'preview' ? palette.accent : 'inherit', opacity: activeTab === 'preview' ? 1 : 0.6
+              borderBottomColor: activeTab === 'preview' ? palette.accent : 'transparent',
+              color: activeTab === 'preview' ? palette.accent : 'inherit'
             }}
           >
             Preview
@@ -120,7 +125,7 @@ export default function CreatePage() {
       )}
 
       {(!isMobile || activeTab === 'builder') && (
-        <div style={{ flexShrink: 0, maxWidth: isMobile ? '100%' : '400px', width: '100%' }}>
+        <div className={`create-sidebar-container ${!isMobile ? 'desktop' : ''}`}>
           <BuilderPanel 
             form={form} setForm={setForm}
             fontId={fontId} setFontId={setFontId}

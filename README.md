@@ -1,16 +1,73 @@
-# React + Vite
+# 💍 Eternity - AI-Crafted Wedding Invitation Generator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Eternity** is a premium, modern web application designed to create elegant, personalized digital wedding invitations in minutes. 
 
-Currently, two official plugins are available:
+Built with a focus on high-fidelity design and seamless user experience, Eternity allows you to customize typography, color palettes, and background patterns with a live real-time preview.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Live Customization:** See your invitation come to life instantly as you edit details.
+- **Premium Themes:** Carefully curated color palettes and background patterns.
+- **Modular Architecture:** Clean, maintainable React codebase with separated concerns.
+- **High-Resolution Export:** Download your invitation as a professional 1500x2100px PNG image.
+- **Shareable Links:** Generate unique, persistent URLs that guests can open to view the digital invitation.
+- **Responsive Design:** Fully optimized for both desktop and mobile viewing.
+- **Light & Dark Mode:** Seamlessly switch between themes.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🤖 Built with AI-Driven Coding
+
+This project is a testament to the power of **AI-driven development**. Every architectural decision, design element, and line of code was crafted and optimized through collaborative pair programming with an advanced AI coding assistant.
+
+### AI Implementation Highlights:
+- **Refactored Modular Structure:** Transitioned from a monolithic `App.jsx` to a scalable multi-file architecture.
+- **SVG Design Tokens:** Dynamically generated SVG patterns for backgrounds.
+- **High-Fidelity Rendering:** Custom `html2canvas` logic for perfect 1500x2100px exports.
+- **Dynamic Routing:** URL-based state persistence and personalized guest routing.
+
+---
+
+## 🚀 Tech Stack
+
+- **Framework:** [React](https://reactjs.org/) (Vite)
+- **Routing:** [React Router](https://reactrouter.com/)
+- **Image Generation:** [html2canvas](https://html2canvas.hertzen.com/)
+- **Styling:** Vanilla CSS (Custom Modular System)
+- **Fonts:** Google Fonts (Cormorant Garamond, Cinzel Decorative, etc.)
+
+---
+
+## 🛠️ Getting Started
+
+1. **Clone the repository:**
+   ```bash
+   git clone <your-repo-url>
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+
+4. **Build for production:**
+   ```bash
+   npm run build
+   ```
+
+---
+
+## 👨‍💻 Developer
+
+Built by **[Mashroof](https://mashroof.me)** in collaboration with AI.
+
+---
+
+© 2026 Eternity Wedding Invitations.

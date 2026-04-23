@@ -1,0 +1,127 @@
+.invitation-container {
+  flex: 1;
+  min-height: 100vh;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.invitation-bg-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.invitation-bg-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.invitation-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 60px 24px 60px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.invitation-guest-name {
+  font-size: 28px;
+  margin-bottom: 24px;
+  font-style: italic;
+}
+
+.invitation-quote {
+  font-style: italic;
+  font-size: 15px;
+  opacity: 0.7;
+  margin-bottom: 24px;
+  margin-top: 15px;
+}
+
+.invitation-initials {
+  font-size: 72px;
+  /* margin-bottom: 12px; */
+}
+
+.invitation-subtitle {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+
+.invitation-name {
+  font-size: clamp(36px, 6vw, 58px);
+  line-height: 1.2;
+}
+
+.invitation-ampersand {
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.invitation-request {
+  font-style: italic;
+  font-size: 18px;
+  margin-bottom: 40px;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+.invitation-details-card {
+  padding: 32px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 500px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.invitation-details-date {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.invitation-details-time {
+  font-size: 16px;
+}
+
+.invitation-details-religious {
+  font-style: italic;
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 24px;
+}
+
+.invitation-details-divider {
+  height: 1px;
+  width: 100%;
+  opacity: 0.3;
+  margin: 0 auto 24px;
+}
+
+.invitation-details-venue {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.invitation-details-address {
+  font-size: 14px;
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+.invitation-closing {
+  font-style: italic;
+  font-size: 20px;
+  /* margin-top: 24px; */
+  opacity: 0.8;
+}

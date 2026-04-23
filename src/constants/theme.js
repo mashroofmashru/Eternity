@@ -25,24 +25,25 @@ export const BACKGROUNDS = [
 ];
 
 export function getBgStyle(bgId, palette) {
-  const color = encodeURIComponent(palette.accent);
-  const opacityColor = encodeURIComponent(palette.accent + '40'); // ~25% opacity
-  let svg = '';
+  const color = palette.accent;
+  const opacityColor = palette.accent + '40'; // ~25% opacity
+  let svgContent = '';
   
   if (bgId === 'petals') {
-    svg = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><path d="M40 20 C45 10, 55 10, 60 20 C65 30, 50 40, 40 40 C30 40, 15 30, 20 20 C25 10, 35 10, 40 20 Z" stroke="${color}" fill="none"/><circle cx="40" cy="40" r="3" fill="${color}"/></svg>`;
+    svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><path d="M40 20 C45 10, 55 10, 60 20 C65 30, 50 40, 40 40 C30 40, 15 30, 20 20 C25 10, 35 10, 40 20 Z" stroke="${color}" fill="none"/><circle cx="40" cy="40" r="3" fill="${color}"/></svg>`;
   } else if (bgId === 'lattice') {
-    svg = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><path d="M0 30 Q15 0 30 30 T60 30" stroke="${opacityColor}" fill="none"/><path d="M0 30 Q15 60 30 30 T60 30" stroke="${opacityColor}" fill="none"/><circle cx="30" cy="30" r="2" fill="${color}"/></svg>`;
+    svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><path d="M0 30 Q15 0 30 30 T60 30" stroke="${opacityColor}" fill="none"/><path d="M0 30 Q15 60 30 30 T60 30" stroke="${opacityColor}" fill="none"/><circle cx="30" cy="30" r="2" fill="${color}"/></svg>`;
   } else if (bgId === 'damask') {
-    svg = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M50 10 C60 30, 70 30, 90 50 C70 70, 60 70, 50 90 C40 70, 30 70, 10 50 C30 30, 40 30, 50 10 Z" stroke="${opacityColor}" fill="none"/><circle cx="50" cy="10" r="2" fill="${color}"/><circle cx="90" cy="50" r="2" fill="${color}"/><circle cx="50" cy="90" r="2" fill="${color}"/><circle cx="10" cy="50" r="2" fill="${color}"/></svg>`;
+    svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M50 10 C60 30, 70 30, 90 50 C70 70, 60 70, 50 90 C40 70, 30 70, 10 50 C30 30, 40 30, 50 10 Z" stroke="${opacityColor}" fill="none"/><circle cx="50" cy="10" r="2" fill="${color}"/><circle cx="90" cy="50" r="2" fill="${color}"/><circle cx="50" cy="90" r="2" fill="${color}"/><circle cx="10" cy="50" r="2" fill="${color}"/></svg>`;
   } else if (bgId === 'stars') {
-    svg = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 70 70"><polygon points="35,15 40,30 55,35 40,40 35,55 30,40 15,35 30,30" fill="none" stroke="${opacityColor}"/><circle cx="15" cy="15" r="1.5" fill="${color}"/><circle cx="55" cy="55" r="1.5" fill="${color}"/></svg>`;
+    svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 70 70"><polygon points="35,15 40,30 55,35 40,40 35,55 30,40 15,35 30,30" fill="none" stroke="${opacityColor}"/><circle cx="15" cy="15" r="1.5" fill="${color}"/><circle cx="55" cy="55" r="1.5" fill="${color}"/></svg>`;
   } else if (bgId === 'vines') {
-    svg = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90"><path d="M10 90 Q45 45 90 0" stroke="${opacityColor}" fill="none"/><ellipse cx="30" cy="50" rx="6" ry="3" transform="rotate(-45 30 50)" fill="none" stroke="${color}"/><ellipse cx="60" cy="40" rx="6" ry="3" transform="rotate(-45 60 40)" fill="none" stroke="${color}"/></svg>`;
+    svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90"><path d="M10 90 Q45 45 90 0" stroke="${opacityColor}" fill="none"/><ellipse cx="30" cy="50" rx="6" ry="3" transform="rotate(-45 30 50)" fill="none" stroke="${color}"/><ellipse cx="60" cy="40" rx="6" ry="3" transform="rotate(-45 60 40)" fill="none" stroke="${color}"/></svg>`;
   } else if (bgId === 'minimal') {
-    svg = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><circle cx="20" cy="20" r="1" fill="${color}"/></svg>`;
+    svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><circle cx="20" cy="20" r="1" fill="${color}"/></svg>`;
   }
   
+  const svgData = `data:image/svg+xml,${encodeURIComponent(svgContent)}`;
   const size = BACKGROUNDS.find(b => b.id === bgId)?.size || '80px';
-  return { backgroundImage: `url('${svg}')`, backgroundSize: size };
+  return { backgroundImage: `url("${svgData}")`, backgroundSize: size, backgroundRepeat: 'repeat' };
 }

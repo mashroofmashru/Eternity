@@ -1,6 +1,7 @@
 import React from 'react';
 import { getBgStyle } from '../constants/theme';
 import Ornament from './Ornament';
+import './InvitationView.css';
 
 export default function InvitationView({ form, font, palette, bgId, viewRef }) {
   // Format dates
@@ -11,117 +12,87 @@ export default function InvitationView({ form, font, palette, bgId, viewRef }) {
   const bgStyle = getBgStyle(bgId, palette);
 
   return (
-    <div id="invitation-capture" ref={viewRef} style={{ 
-      flex: 1, 
-      minHeight: '100vh',
-      backgroundColor: palette.bg, 
-      color: palette.text,
-      position: 'relative',
-      overflowY: 'auto',
-      overflowX: 'hidden'
+    <div id="invitation-capture" className="invitation-container" ref={viewRef} style={{
+      backgroundColor: palette.bg,
+      color: palette.text
     }}>
-      <div style={{ 
-        position: 'absolute', inset: 0, 
-        ...bgStyle,
-        opacity: 0.4,
-        zIndex: 0
-      }} />
-      <div style={{
-        position: 'absolute', inset: 0,
-        background: `linear-gradient(180deg, ${palette.bg}CC 0%, ${palette.bg}EE 100%)`,
-        zIndex: 1
+      <div className="invitation-bg-pattern" style={{ ...bgStyle }} />
+      <div className="invitation-bg-gradient" style={{
+        background: `linear-gradient(180deg, ${palette.bg}CC 0%, ${palette.bg}EE 100%)`
       }} />
 
-      <div style={{ 
-        position: 'relative', zIndex: 2, 
-        maxWidth: '700px', margin: '0 auto', 
-        padding: '120px 24px 60px 24px', 
-        display: 'flex', flexDirection: 'column', alignItems: 'center',
-        textAlign: 'center'
-      }}>
-        
-        {form.guestName && (
-          <div className="animate-fadeUp" style={{ animationDelay: '0s', fontSize: '28px', fontFamily: font.display, marginBottom: '24px', fontStyle: 'italic', color: palette.accent }}>
-            Dear {form.guestName},
-          </div>
-        )}
+      <div className="invitation-content">
+
+
 
         {form.quote && (
-          <div className="animate-fadeUp" style={{ animationDelay: '0s', fontStyle: 'italic', fontSize: '15px', opacity: 0.7, marginBottom: '24px', fontFamily: font.display }}>
+          <div className="animate-fadeUp invitation-quote" style={{ animationDelay: '0s', fontFamily: font.display }}>
             "{form.quote}"
           </div>
         )}
 
         {form.groom && form.bride && (
-          <div className="animate-fadeUp" style={{ animationDelay: '0.1s', fontSize: '72px', fontFamily: font.display, color: palette.accent, textShadow: `0 0 20px ${palette.accent}40`, marginBottom: '12px' }}>
+          <div className="animate-fadeUp invitation-initials" style={{ animationDelay: '0.1s', fontFamily: font.display, color: palette.accent, textShadow: `0 0 20px ${palette.accent}40` }}>
             {form.groom.charAt(0)}&nbsp;{form.bride.charAt(0)}
           </div>
         )}
 
         <Ornament palette={palette} delay="0.2s" />
 
-        <div className="animate-fadeUp" style={{ animationDelay: '0.3s', fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '32px' }}>
+        <div className="animate-fadeUp invitation-subtitle" style={{ animationDelay: '0.3s' }}>
           Together with their families
         </div>
 
-        <div className="animate-fadeUp" style={{ animationDelay: '0.4s', fontSize: 'clamp(36px, 6vw, 58px)', fontFamily: font.display, lineHeight: 1.2 }}>
+        <div className="animate-fadeUp invitation-name" style={{ animationDelay: '0.4s', fontFamily: font.display }}>
           {form.groom}
         </div>
-        
-        <div className="animate-fadeUp" style={{ animationDelay: '0.45s', fontSize: '32px', color: palette.accent, margin: '8px 0' }}>
+
+        <div className="animate-fadeUp invitation-ampersand" style={{ animationDelay: '0.45s', color: palette.accent }}>
           &
         </div>
 
-        <div className="animate-fadeUp" style={{ animationDelay: '0.5s', fontSize: 'clamp(36px, 6vw, 58px)', fontFamily: font.display, lineHeight: 1.2 }}>
+        <div className="animate-fadeUp invitation-name" style={{ animationDelay: '0.5s', fontFamily: font.display }}>
           {form.bride}
         </div>
 
         <Ornament palette={palette} delay="0.5s" />
 
-        <div className="animate-fadeUp" style={{ animationDelay: '0.6s', fontStyle: 'italic', fontSize: '18px', fontFamily: font.display, marginBottom: '40px', maxWidth: '400px', lineHeight: 1.5 }}>
+        <div className="animate-fadeUp invitation-request" style={{ animationDelay: '0.6s', fontFamily: font.display }}>
           Request the honour of your presence<br />at the celebration of their marriage
         </div>
 
-        <div className="animate-fadeUp" style={{ 
+        <div className="animate-fadeUp invitation-details-card" style={{
           animationDelay: '0.7s',
           backgroundColor: palette.soft,
           border: `1px solid ${palette.accent}40`,
-          padding: '32px',
-          borderRadius: '16px',
-          width: '100%',
-          maxWidth: '500px',
-          boxShadow: `0 16px 40px ${palette.accent}15`,
-          marginBottom: '48px',
-          backdropFilter: 'blur(10px)'
+          boxShadow: `0 16px 40px ${palette.accent}15`
         }}>
-          <div style={{ fontSize: '26px', fontFamily: font.display, marginBottom: '8px' }}>
+          <div className="invitation-details-date" style={{ fontFamily: font.display }}>
             {formattedDate}
           </div>
-          <div style={{ fontSize: '16px', marginBottom: form.religiousDate ? '8px' : '24px' }}>
+          <div className="invitation-details-time" style={{ marginBottom: form.religiousDate ? '8px' : '24px' }}>
             {formattedTime}
           </div>
           {form.religiousDate && (
-            <div style={{ fontStyle: 'italic', fontSize: '14px', opacity: 0.8, marginBottom: '24px' }}>
+            <div className="invitation-details-religious">
               {form.religiousDate}
             </div>
           )}
-          
-          <div style={{ height: '1px', width: '100%', backgroundColor: palette.accent, opacity: 0.3, margin: '0 auto 24px' }} />
-          
-          <div style={{ fontSize: '22px', fontFamily: font.display, marginBottom: '8px' }}>
+
+          <div className="invitation-details-divider" style={{ backgroundColor: palette.accent }} />
+
+          <div className="invitation-details-venue" style={{ fontFamily: font.display }}>
             {form.venue}
           </div>
-          <div style={{ fontSize: '14px', opacity: 0.8, lineHeight: 1.5 }}>
+          <div className="invitation-details-address">
             {form.address}
           </div>
         </div>
-
-        <Ornament palette={palette} delay="1.0s" />
-        
-        <div className="animate-fadeUp" style={{ animationDelay: '1.0s', fontStyle: 'italic', fontSize: '20px', fontFamily: font.display, marginTop: '24px', opacity: 0.8 }}>
+        <div className="animate-fadeUp invitation-closing" style={{ animationDelay: '1.0s', fontFamily: font.display }}>
           With love & joy
         </div>
-        
+        <Ornament palette={palette} delay="1.0s" />
+
       </div>
     </div>
   );

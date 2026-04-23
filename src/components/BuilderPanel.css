@@ -1,0 +1,167 @@
+.builder-panel {
+  width: 100%;
+  max-width: 400px;
+  height: 100vh;
+  overflow-y: auto;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  padding: 32px 24px;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+  position: relative;
+  z-index: 10;
+}
+
+.builder-title {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+
+.builder-subtitle {
+  font-size: 14px;
+  opacity: 0.7;
+  margin-bottom: 32px;
+}
+
+.builder-section {
+  margin-bottom: 32px;
+}
+
+.builder-section-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+
+.builder-section-subtitle {
+  font-size: 14px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.builder-font-container {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.builder-font-btn {
+  flex-shrink: 0;
+  width: 64px;
+  height: 80px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.builder-font-sample {
+  font-size: 32px;
+}
+
+.builder-font-label {
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.builder-palette-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.builder-palette-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.builder-palette-inner {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+}
+
+.builder-bg-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.builder-bg-btn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.builder-input-group {
+  margin-bottom: 16px;
+}
+
+.builder-input-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  color: var(--color-text);
+  opacity: 0.8;
+}
+
+.builder-input-label span {
+  color: #c4687a;
+}
+
+.builder-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  font-size: 14px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color 0.2s;
+}
+
+.builder-input:focus {
+  outline: none;
+}
+
+.builder-row {
+  display: flex;
+  gap: 16px;
+}
+
+.builder-col {
+  flex: 1;
+}
+
+.builder-textarea {
+  resize: vertical;
+}
+
+.builder-download-btn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 14px;
+  transition: opacity 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.builder-download-btn:hover {
+  opacity: 0.9;
+}
