@@ -44,7 +44,7 @@ This project is a testament to the power of **AI-driven development**. Every arc
 
 1. **Clone the repository:**
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/mashroofmashru/Eternity.git
    ```
 
 2. **Install dependencies:**
