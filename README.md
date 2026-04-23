@@ -64,6 +64,16 @@ This project is a testament to the power of **AI-driven development**. Every arc
 
 ---
 
+## 🌐 Deployment
+
+This project is optimized for deployment on **[Vercel](https://vercel.com/)**.
+
+1. **Connect your GitHub repository** to Vercel.
+2. Vercel will automatically detect the Vite configuration.
+3. The included `vercel.json` ensures that all routes (like `/create` or `/name=...`) are correctly handled by the React application.
+
+---
+
 ## 👨‍💻 Developer
 
 Built by **[Mashroof](https://mashroof.me)** in collaboration with AI.
